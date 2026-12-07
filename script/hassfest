@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # script/hassfest: Run Home Assistant hassfest validation
 #
@@ -66,8 +66,6 @@ _git_fetch_tag() {
     log_error "git fetch failed after ${max_attempts} attempts for tag $tag"
     return 1
 }
-
-activate_venv
 
 # Detect Home Assistant version to use
 if [ -n "${HA_VERSION:-}" ]; then
@@ -158,6 +156,8 @@ if [[ "$(cat "$HA_CORE_DIR/.git/info/sparse-checkout")" != "$sparse_paths" ]]; t
     printf '%s\n' "$sparse_paths" >"$HA_CORE_DIR/.git/info/sparse-checkout"
     git -C "$HA_CORE_DIR" read-tree -mu HEAD
 fi
+
+activate_venv
 
 # Check if we have required dependencies
 log_info "Checking dependencies..."
