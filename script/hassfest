@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
 # script/hassfest: Run Home Assistant hassfest validation
 #
@@ -27,10 +27,13 @@ cd "$SCRIPT_DIR/.."
 
 # shellcheck source=script/.lib/output.sh
 source "$SCRIPT_DIR/.lib/output.sh"
-# shellcheck source=script/.lib/ha_version.sh
-source "$SCRIPT_DIR/.lib/ha_version.sh"
+# shellcheck source=script/.lib/ha_envs.sh
+source "$SCRIPT_DIR/.lib/ha_envs.sh"
 # shellcheck source=script/.lib/integration.sh
 source "$SCRIPT_DIR/.lib/integration.sh"
+
+activate_venv
+ha_envs_require_minimum
 
 # Configuration
 # In DevContainer/Codespaces: clone to $HOME/.local/ha-core (Container FS, off bind mount)
@@ -66,8 +69,6 @@ _git_fetch_tag() {
     log_error "git fetch failed after ${max_attempts} attempts for tag $tag"
     return 1
 }
-
-activate_venv
 
 # Detect Home Assistant version to use
 if [ -n "${HA_VERSION:-}" ]; then
